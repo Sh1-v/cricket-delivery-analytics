@@ -1,0 +1,187 @@
+CRICKET DELIVERY ANALYTICS - STEP-BY-STEP GUIDE (WINDOWS)
+=========================================================
+
+Do the parts in order. Each part ends with a CHECK so you know it worked.
+If something goes wrong, copy the exact error message and send it to Claude.
+
+
+PART A - ONE-TIME SETUP (about 20 minutes)
+------------------------------------------
+
+STEP 1. Install Python
+  1. Open https://www.python.org/downloads/ in your browser.
+  2. Click the big yellow "Download Python" button (or choose
+     "Windows installer (64-bit)" for version 3.12 or 3.13).
+     Do NOT install Python from the Microsoft Store.
+  3. Open the downloaded file.
+  4. IMPORTANT: on the first screen, tick the box
+     "Add python.exe to PATH" at the bottom.
+  5. Click "Install Now" and wait until it says "Setup was successful".
+  6. Click Close.
+  CHECK: press the Windows key, type  cmd  and press Enter.
+         In the black window type   py --version   and press Enter.
+         You should see something like "Python 3.13.x". Close the window.
+
+STEP 2. Put the project folder in a simple place
+  1. Make a new folder:  C:\cricket
+     (Open File Explorer > This PC > Local Disk (C:) > right-click >
+      New > Folder > name it  cricket)
+     Avoid Documents/Desktop if they sync to OneDrive - it slows things down.
+  2. Right-click the downloaded zip file > "Extract All..." >
+     Browse > choose C:\cricket > Extract.
+  CHECK: you now have  C:\cricket\cricket-delivery-analytics  and inside it
+         you see 1_setup.bat, 2_practice.bat ... START_HERE.txt, src, data.
+
+STEP 3. Install the libraries
+  1. Open C:\cricket\cricket-delivery-analytics
+  2. Double-click  1_setup.bat
+     - If Windows says "Windows protected your PC": click "More info",
+       then "Run anyway". (It's our own script; Windows warns about any
+       script downloaded from the internet.)
+  3. A black window opens and lots of text scrolls. Wait 3-10 minutes.
+  CHECK: near the end it says
+         "SUCCESS: everything is installed."  Press any key to close.
+  A new folder called .venv appears. Never delete or edit it.
+
+
+PART B - PRACTICE ON A FAKE CLIP (about 10 minutes)
+---------------------------------------------------
+
+The practice clip is computer-generated: green field, sandy pitch, white
+crease lines, yellow stumps, and a white ball. We know exactly where the ball
+bounced, so you can check your clicking.
+
+STEP 4. Double-click  2_practice.bat
+  A window opens with the pitch. Read the instruction bar at the TOP of the
+  window - it always tells you what to do next. A zoomed box (magnifier)
+  follows your mouse; use it to click exactly.
+
+  4a. Click the 4 crease corners (the tool asks for them one by one):
+      The TOP of the screen is the FAR end (batter). The BOTTOM is the NEAR end.
+      At each end there is a LONG white line across the pitch (the popping
+      crease) and short white lines running up/down the pitch at its sides
+      (the return creases). Click exactly where they cross:
+        1st click: FAR end (top),   LEFT crossing
+        2nd click: FAR end (top),   RIGHT crossing
+        3rd click: NEAR end (bottom), LEFT crossing
+        4th click: NEAR end (bottom), RIGHT crossing
+      Then press the  d  key (done).
+
+  4b. Click the ball in every frame:
+      - The first few frames have no ball yet. Press  n  (no ball) until the
+        small white ball appears. It first shows up HIGH on the screen, near
+        the far creases, because at release it is 2 m up in the air. (Real TV
+        footage looks the same.)
+      - Click on the CENTRE of the ball. The tool jumps to the next frame.
+      - Keep clicking the ball in every frame: it moves DOWN the screen to the
+        bounce, then back UP towards the far stumps. Don't skip any frame.
+      - Made a mistake? Press  b  to go back one frame.
+      - When it says "Reached the last frame", press  q  to save and quit.
+
+  CHECK: the black window prints your result, e.g.
+           Your result : bounce 5.8 m from the batter's stumps
+           Right answer: bounce 6.0 m from the batter's stumps
+           GOOD - your clicking is accurate enough.
+         If it says "too far off", run 2_practice.bat again (it resumes;
+         to start over, delete data\practice\practice_001.json first).
+
+
+PART C - REAL CLIPS (about 1 hour for 5 clips)
+----------------------------------------------
+
+STEP 5. Choose 5 deliveries on YouTube
+  Good clips:
+    - Camera BEHIND THE BOWLER, looking down the pitch (the normal TV view).
+    - You can see the creases at both ends.
+    - The camera does NOT zoom or move during the delivery.
+    - Real speed, not a slow-motion replay.
+    - A mix: at least one short ball and one full ball/yorker.
+    - Bonus: the broadcast shows a pitch-map graphic afterwards
+      (write down the length it shows; that's your "right answer").
+  For each delivery, pause the video and note the time:
+    start = about 1 second BEFORE the bowler releases the ball
+    end   = about 2 seconds after
+  Convert to seconds: 1:23 = 83 seconds, 12:05 = 725 seconds.
+
+STEP 6. Write the clips into the list
+  1. Go to the  data  folder. Right-click  clips.csv  >
+     Open with > Notepad. (Don't use Excel - it changes the numbers.)
+  2. Under the first line, add one line per delivery, like this:
+       clip_001,https://www.youtube.com/watch?v=XXXXXXXXXXX,83,86,,short
+       clip_002,https://www.youtube.com/watch?v=XXXXXXXXXXX,725,728,,full
+     The order is: name, link, start, end, (leave fps EMPTY: two commas),
+     your length label.
+  3. File > Save. Close Notepad.
+
+STEP 7. Double-click  3_download_clips.bat
+  It downloads each video and cuts out your deliveries.
+  CHECK: it ends with "Done: 5 of 5 clips saved", and the folder
+         data\clips  has clip_001.mp4, clip_002.mp4 ...
+         Double-click one to watch it: it should show just the delivery.
+         If the cut is wrong, fix start/end in clips.csv, delete that .mp4,
+         and run 3_download_clips.bat again.
+
+STEP 8. Label each clip: double-click  4_label_clip.bat
+  1. Type the clip name, e.g.  clip_001  and press Enter.
+  2. Same as practice, with two differences:
+     - After the 4 crease corners, the tool asks for the bottom of the middle
+       stump at each end. Click them if you can see them clearly (this gives
+       an accuracy check), otherwise press  s  to skip. Then press  d.
+     - If the bowler or umpire hides a crease line, press  ]  or  [  to move
+       to a frame where you can see it, then click.
+  3. For the ball: press  f  to jump 5 frames through the run-up. When the ball
+     leaves the bowler's hand, click it in EVERY frame until it reaches the
+     batter. The frames around the bounce matter most.
+  4. Press  q  to save.
+  Repeat for every clip. (It saves after every click; you can quit and resume.)
+  CHECK: data\annotations has clip_001.json, clip_002.json ...
+
+
+PART D - RESULTS (about 10 minutes)
+-----------------------------------
+
+STEP 9. Double-click  5_open_notebook.bat
+  Your web browser opens the notebook. Keep the black window open.
+  1. In the browser menu click  Run  >  Run All Cells.
+  2. Wait (about a minute). Scroll down to see the results.
+  3. Section 1 = fake-delivery test. Section 2 = YOUR clips: a table,
+     trajectory plots, annotated videos and a pitch map.
+  CHECK: the folder  data\output\bounce  contains *_trajectory.png,
+         *_bounce_h264.mp4 videos, pitch_map_all_clips.png and
+         bounce_results.csv.
+  When finished: close the browser tab, then close the black window.
+
+STEP 10. Check each result
+  - The trajectory plot should show a sharp V corner at the bounce.
+  - Compare "distance from stumps" with the broadcast pitch map if you have it.
+  - A clip looks wrong? Run 4_label_clip.bat again for it (it resumes)
+    and fix the clicks, then re-run the notebook.
+
+
+WHAT TO SHOW THE PROFESSOR
+--------------------------
+1. One sentence: at the bounce the ball is ON the ground, and a homography maps
+   ground points exactly, so one camera can place the bounce on the pitch.
+2. Your best annotated video (data\output\bounce\clip_XXX_bounce_h264.mp4).
+3. Its trajectory plot (point at the corner = bounce).
+4. pitch_map_all_clips.png + table of estimated vs broadcast lengths.
+5. Synthetic accuracy table from notebook Section 1 - say clearly it checks the
+   maths, not real-world accuracy.
+6. Limits + next steps: ball clicked by hand for now (YOLO next), frame rate,
+   camera zoom, few frames after a yorker, length thresholds not chosen yet.
+Before the meeting: confirm the crease measurements in references.md on the
+MCC Laws website.
+
+
+TROUBLESHOOTING
+---------------
+"py is not recognized"      -> Python isn't installed, or "Add to PATH" wasn't
+                               ticked. Re-run the Python installer > Modify,
+                               or uninstall and reinstall with the box ticked.
+"Windows protected your PC" -> More info > Run anyway.
+Click tool window too big   -> edit 4_label_clip.bat in Notepad and add
+                               --max-width 1200 after the clip name.
+Download fails              -> run 3_download_clips.bat once more (it updates
+                               the downloader first). Still failing? Send the
+                               error text to Claude.
+Notebook shows an error     -> scroll to the red text, copy it, send it to Claude.

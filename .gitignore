@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Videos (keep them on Google Drive, not GitHub)
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.part
+*.ytdl
+data/downloads/
+data/clips/
+data/output/
+# ...except the small practice clip, so teammates get it too
+!data/practice/practice_001.mp4
+data/practice/practice_001.json
+data/practice/*.png
+
+# Datasets and model weights
+datasets/
+*.zip
+*.pt
+!weights/ball_v*_best.pt
+*.pth
+*.onnx
+runs/
+
+# Editors / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Training working files
+work/
+
+# Root-level YOLO base weights are downloaded automatically by Ultralytics
+/yolo*.pt
+backup/

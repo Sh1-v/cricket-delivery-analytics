@@ -1,0 +1,15 @@
+# Core (installed by 1_setup.bat)
+opencv-python      # video reading, drawing, homography
+numpy
+pandas             # clips.csv and results tables
+matplotlib         # trajectory plots, pitch map, PDF reports
+pyyaml             # YOLO dataset files
+notebook           # Jupyter, to run notebooks/ on your laptop
+yt-dlp             # downloading broadcast videos
+imageio-ffmpeg     # bundled ffmpeg, so nothing extra to install on Windows
+
+ultralytics        # YOLO ball detector (pulls in PyTorch)
+streamlit          # dashboard
+
+# Only needed to download training datasets
+roboflow
