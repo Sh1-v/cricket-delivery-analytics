@@ -1,0 +1,5 @@
+Trained ball detectors (Ultralytics YOLO, single class "ball"):
+  ball_v1_best.pt  trained on the public Roboflow "Cricket Dataset" images
+  ball_v2_best.pt  ball_v1 fine-tuned on frames from our own labelled clips
+  ball_v3_best.pt  ball_v1 fine-tuned on our clips + the Roboflow "cricket-vids" dataset (used by the dashboard)
+New models saved here as ball_vN_best.pt are picked up by the dashboard automatically (newest first).

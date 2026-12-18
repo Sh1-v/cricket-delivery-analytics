@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cricket Delivery Analytics: demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page:#F3F5F2; --surface:#FFFFFF; --raised:#EEF2EE; --line:#DFE5E0; --ink:#121A16; --muted:#5E6A63;
+    --turf:#1E5E44; --red:#C23B2E; --sel:#E6F0E9; --yellow:#F2C14E; --screen:#0B0F0D;
+    --shadow:0 1px 2px rgba(18,26,22,.05), 0 6px 20px rgba(18,26,22,.05);
+    --text:'Barlow', 'Segoe UI', system-ui, sans-serif;
+    --head:'Barlow Semi Condensed', 'Segoe UI Semibold', 'Arial Narrow', sans-serif;
+    --num:'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--text); font-size: 16px; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 22px 32px 48px; }
+  :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 24px;
+           padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .name { font-family: var(--head); font-weight: 700; font-size: 1.5rem; line-height: 1.05; }
+  .brand .tag { font-size: .9rem; color: var(--muted); margin-top: 2px; }
+  .brand .tag b { color: var(--ink); font-weight: 600; }
+  .switch { display: flex; align-items: center; gap: 10px; font-size: .95rem; cursor: pointer; user-select: none; }
+  .switch input { appearance: none; width: 42px; height: 24px; border-radius: 99px; background: #C9D1CB;
+                  position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+                         border-radius: 50%; background: #fff; transition: transform .15s; }
+  .switch input:checked { background: var(--turf); }
+  .switch input:checked::after { transform: translateX(18px); }
+
+  .tabs { display: inline-flex; gap: 4px; background: var(--raised); border: 1px solid var(--line);
+          padding: 4px; border-radius: 12px; margin-bottom: 18px; }
+  .tabs button { font-family: var(--head); font-weight: 600; font-size: 1.02rem; color: var(--muted);
+                 border: 0; background: transparent; padding: 7px 18px; border-radius: 9px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+
+  .head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 14px; }
+  .head h1 { font-family: var(--head); font-size: 2rem; margin: 0; }
+  .head .meta { color: var(--muted); font-size: .95rem; }
+
+  .picker { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--surface);
+            border: 1px dashed #BFC9C1; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .btn { font: 600 .95rem var(--text); border-radius: 10px; padding: 9px 16px; cursor: pointer;
+         border: 1px solid var(--turf); background: var(--turf); color: #fff; }
+  .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .picker .hint { color: var(--muted); font-size: .9rem; }
+  select { font: 500 .95rem var(--text); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+           background: var(--surface); color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 6px 32px; align-items: end; background: var(--surface);
+          border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow);
+          margin-bottom: 16px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--zone, var(--line)); }
+  .lab { font-size: .85rem; color: var(--muted); }
+  .big { font-family: var(--num); font-weight: 700; font-size: 4.6rem; line-height: .92; font-variant-numeric: tabular-nums; }
+  .big small { font-size: .42em; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; margin-top: 8px; padding: 5px 14px 5px 10px; border-radius: 99px;
+          background: color-mix(in srgb, var(--zone) 16%, #fff); font-family: var(--head); font-weight: 600; font-size: 1.25rem; }
+  .chip i { width: 13px; height: 13px; border-radius: 50%; background: var(--zone); }
+  .stats { display: flex; flex-wrap: wrap; justify-content: flex-end; align-self: center; }
+  .stat { padding: 4px 20px; border-left: 1px solid var(--line); min-width: 150px; }
+  .stat .v { font-family: var(--num); font-weight: 600; font-size: 1.8rem; line-height: 1.1; white-space: nowrap; }
+  .stat .s { font-size: .8rem; color: var(--muted); max-width: 13rem; line-height: 1.3; }
+
+  .note { display: flex; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+          padding: 10px 15px; font-size: .94rem; margin-bottom: 14px; line-height: 1.45; }
+  .note::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--turf); }
+  .note.warn::before { background: var(--red); }
+
+  .grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; }
+  .screen { background: var(--screen); border-radius: 16px; padding: 12px 14px; color: #F1F4F1; }
+  .section { font-family: var(--head); font-weight: 600; font-size: 1.12rem; margin: 2px 0 10px; }
+  video { display: block; width: 100%; max-height: 62vh; border-radius: 10px; background: #000; }
+  .empty { display: grid; place-items: center; height: 340px; border-radius: 10px; background: #151B18; color: #9DA8A2;
+           text-align: center; padding: 20px; line-height: 1.5; }
+  .caption { color: var(--muted); font-size: .87rem; line-height: 1.45; margin-top: 8px; }
+  .screen .caption { color: #9DA8A2; }
+  .facts { font-size: .88rem; color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; }
+  .facts b { color: var(--ink); }
+  svg { display: block; width: 100%; height: auto; }
+  .pitch svg { max-width: 340px; margin: 0 auto; }
+
+  .strip { display: flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+           box-shadow: var(--shadow); overflow: hidden; margin-bottom: 16px; }
+  .strip .cell { flex: 1 1 150px; padding: 14px 20px; border-right: 1px solid var(--line); }
+  .strip .cell:last-child { border-right: 0; }
+  .strip .val { font-family: var(--num); font-weight: 600; font-size: 2.2rem; line-height: 1; margin-top: 4px; }
+  .strip .val.lead { font-size: 3rem; font-weight: 700; }
+  .strip .unit { font-size: .5em; color: var(--muted); font-weight: 500; margin-left: 3px; }
+  .strip .sub { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: start; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: .82rem; padding: 10px 14px; background: var(--raised);
+       border-bottom: 1px solid var(--line); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; }
+  .tchip { display: inline-flex; align-items: center; gap: 7px; padding: 2px 10px 2px 7px; border-radius: 99px;
+           background: color-mix(in srgb, var(--zone) 14%, transparent); }
+  .tchip i { width: 9px; height: 9px; border-radius: 50%; background: var(--zone); }
+  .tbl { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+  .foot { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 28px; line-height: 1.5; }
+  [hidden] { display: none !important; }
+  @media (max-width: 1000px) { .grid, .two { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; } .stats { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="width:40px">
+        <rect width="40" height="40" rx="11" fill="#1E5E44"/><circle cx="20" cy="20" r="11" fill="#C23B2E"/>
+        <path d="M14.2 11.6c2.6 2.3 3.9 5.1 3.9 8.4s-1.3 6.1-3.9 8.4M25.8 11.6c-2.6 2.3-3.9 5.1-3.9 8.4s1.3 6.1 3.9 8.4" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="1.8 1.8" stroke-linecap="round"/>
+        <rect x="5" y="33" width="30" height="2.5" rx="1.25" fill="#F2C14E"/></svg>
+      <div>
+        <div class="name">Cricket Delivery Analytics</div>
+        <div class="tag" id="setup"></div>
+      </div>
+    </div>
+    <label class="switch"><input type="checkbox" id="zoomfix" checked> Follow the camera zoom</label>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="delivery">Delivery</button>
+    <button role="tab" aria-selected="false" data-tab="report">Bowler report</button>
+  </div>
+
+  <!-- ===================== Delivery ===================== -->
+  <section id="tab-delivery">
+    <div class="picker">
+      <button class="btn" id="pickBtn">Open a tracked clip</button>
+      <input type="file" id="file" accept="video/*" hidden>
+      <span class="hint" id="fileHint">Choose a tracked clip from <b>data/output/results/videos</b>, e.g. clip_007_d11_ball_v3_play.mp4</span>
+      <span style="flex:1"></span>
+      <label class="hint" for="which">Delivery</label>
+      <select id="which"></select>
+    </div>
+
+    <div class="head"><h1 id="dTitle">clip_007_d11</h1><span class="meta" id="dMeta"></span></div>
+    <div id="hero"></div>
+    <div id="notes"></div>
+
+    <div class="grid">
+      <div class="screen">
+        <div class="section">Tracked delivery</div>
+        <div id="player"><div class="empty">Open the tracked clip for this delivery to play it here.</div></div>
+        <div class="caption">White: the ball from release to the bounce. Red mark: where it pitched; red line: the ball after the bounce, up to the batter.</div>
+      </div>
+      <div class="card">
+        <div class="section">Where it pitched</div>
+        <div class="pitch" id="pitchOne"></div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Bowler report ===================== -->
+  <section id="tab-report" hidden>
+    <div class="head"><h1>Bowler report</h1><span class="meta">JP Duminy, ICC World Cup hat-trick video (clip_007)</span></div>
+    <div class="strip" id="repStrip"></div>
+    <div class="two">
+      <div class="card"><div class="section">Where the balls pitched</div><div class="pitch" id="pitchAll"></div></div>
+      <div>
+        <div class="card" style="margin-bottom:16px"><div class="section">Length mix</div><div id="mix"></div>
+          <div class="caption" id="lineNote"></div></div>
+        <div class="tbl"><table id="repTable"></table></div>
+        <p style="margin:14px 0 0"><a class="btn ghost" href="../data/output/reports/JP_Duminy.pdf" target="_blank" style="text-decoration:none;display:inline-block">Open the PDF report</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    All numbers on this page were measured by our pipeline (model ball_v3, crease found automatically) on 9 Dec 2026, the same results the dashboard and the PDF report show.
+    Length zones from the batter’s stumps: yorker up to 3 m, full to 5.5 m, good length to 7.5 m, then short (after an IPL ball-tracking study, NHSJS 2026).
+  </div>
+</div>
+
+<script>
+/* ---------- results measured by the pipeline (src/pipeline.py analyse(), ball_v3, automatic crease) ---------- */
+const ZONES = [["yorker", 3.0], ["full", 5.5], ["good length", 7.5], ["short", 99]];
+const ZONE_HEX = {"yorker": "#9C3D54", "full": "#C27618", "good length": "#3E8A57", "short": "#2F64B3"};
+const DELIVERIES = {
+  "clip_007_d10": { bowler: "JP Duminy", dist: 4.82, cls: "full", line: 1.42, frames: 6,
+                    off: null, offNote: "Without the zoom fix, the system can’t find the crease lines in this clip, so it gives no length." },
+  "clip_007_d11": { bowler: "JP Duminy", dist: 4.98, cls: "full", line: -0.51, frames: 13,
+                    off: { dist: 16.62, cls: "short", line: 0.35, frames: 14 } },
+  "clip_007_d12": { bowler: "JP Duminy", dist: 4.86, cls: "full", line: -0.26, frames: 12,
+                    off: null, offNote: "Without the zoom fix, the system can’t find the crease lines in this clip, so it gives no length." },
+};
+const IN_LINE = 0.1143 + 0.036;   // stumps half-width plus a ball radius, as in src/spell_report.py
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+let current = "clip_007_d11";
+let videoUrl = null, videoFor = null;
+
+/* ---------- pitch map: batter's end from above, as the TV camera sees it (port of app/theme.py pitch_svg) ---------- */
+function pitchSVG(items, highlight, maxM = 12) {
+  const S = 34, WX = 1.6 * 34, x0 = 200, top = 34, hw = 1.525 * WX, H = top + maxM * S + 26;
+  const y = m => top + m * S, x = m => x0 + m * WX;
+  let o = `<svg viewBox="0 0 320 ${H}" role="img" aria-label="Pitch map: where the deliveries bounced" font-family="Barlow, Segoe UI, sans-serif">`;
+  o += `<rect x="${x0 - hw - 14}" y="0" width="${2 * hw + 28}" height="${H}" rx="14" fill="#D5E5CB"/>`;
+  o += `<rect x="${x0 - hw}" y="${y(-0.75)}" width="${2 * hw}" height="${y(maxM) - y(-0.75) + 10}" fill="#EADFC2"/>`;
+  let lo = 0;
+  for (const [name, hi] of ZONES) {
+    const h = Math.min(hi, maxM), c = ZONE_HEX[name], mid = (y(lo) + y(h)) / 2;
+    o += `<rect x="${x0 - hw}" y="${y(lo)}" width="${2 * hw}" height="${y(h) - y(lo)}" fill="${c}" fill-opacity=".30"/>`;
+    if (h < maxM) o += `<line x1="${x0 - hw}" x2="${x0 + hw}" y1="${y(h)}" y2="${y(h)}" stroke="#fff" stroke-dasharray="4 3" opacity=".8"/>`;
+    o += `<circle cx="16" cy="${mid - 4}" r="5" fill="${c}"/><text x="26" y="${mid}" font-size="13" font-weight="600" fill="#121A16">${name}</text>`;
+    lo = h; if (h >= maxM) break;
+  }
+  const cr = `stroke="#fff" stroke-width="2"`;
+  o += `<line x1="${x0 - hw}" x2="${x0 + hw}" y1="${y(1.22)}" y2="${y(1.22)}" ${cr}/>`;
+  o += `<line x1="${x(-1.32)}" x2="${x(1.32)}" y1="${y(0)}" y2="${y(0)}" ${cr}/>`;
+  for (const xr of [-1.32, 1.32]) o += `<line x1="${x(xr)}" x2="${x(xr)}" y1="${y(-0.75)}" y2="${y(1.22)}" ${cr}/>`;
+  o += `<rect x="${x(-0.114)}" y="${y(0) - 3}" width="${x(0.114) - x(-0.114)}" height="6" rx="1.5" fill="#3B2F1E"/>`;
+  for (let m = 0; m <= maxM; m += 2) o += `<text x="${x0 + hw + 22}" y="${y(m) + 4}" font-size="11" fill="#5E6A63">${m}</text>`;
+  o += `<text x="${x0 + hw + 22}" y="${H - 6}" font-size="11" fill="#5E6A63">m</text>`;
+  let hl = null;
+  for (const it of items) {
+    if (it.dist > maxM + 0.3) continue;
+    const cx = x(Math.max(-1.6, Math.min(1.6, it.line))), cy = y(it.dist);
+    const tip = `<title>${esc(it.id)}: ${it.dist.toFixed(2)} m, ${it.cls}, line ${it.line >= 0 ? "+" : ""}${it.line.toFixed(2)} m</title>`;
+    if (highlight && it.id === highlight) hl = {cx, cy, d: it.dist, tip};
+    else if (!highlight) o += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="${ZONE_HEX[it.cls]}" stroke="#fff" stroke-width="2">${tip}</circle>`;
+    else o += `<circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#121A16" stroke-opacity=".55" stroke-width="1.6">${tip}</circle>`;
+  }
+  if (hl) {
+    o += `<circle cx="${hl.cx}" cy="${hl.cy}" r="16" fill="#C23B2E" fill-opacity=".18"/>`;
+    o += `<circle cx="${hl.cx}" cy="${hl.cy}" r="8.5" fill="#C23B2E" stroke="#fff" stroke-width="2.5">${hl.tip}</circle>`;
+    const right = hl.cx < x0 + hw - 50, lx = right ? hl.cx + 16 : hl.cx - 16;
+    o += `<text x="${lx}" y="${hl.cy + 5}" text-anchor="${right ? "start" : "end"}" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="17" font-weight="700" fill="#121A16" stroke="#fff" stroke-width="3.5" paint-order="stroke">${hl.d.toFixed(2)} m</text>`;
+  }
+  return o + "</svg>";
+}
+
+/* ---------- Delivery tab ---------- */
+function renderDelivery() {
+  const d = DELIVERIES[current], fix = $("#zoomfix").checked;
+  const r = fix ? d : d.off;
+  $("#setup").innerHTML = `Model <b>ball_v3</b>, crease <b>found automatically</b>, camera zoom <b>${fix ? "followed" : "not followed"}</b>`;
+  $("#dTitle").textContent = current;
+  $("#dMeta").textContent = `${d.bowler}. Ball found by the trained model (ball_v3).` + (fix ? " Camera zoom corrected." : "");
+  const notes = [];
+  if (!r) {
+    $("#hero").innerHTML = "";
+    notes.push(`<div class="note warn">${esc(d.offNote)}</div>`);
+  } else {
+    $("#hero").innerHTML = `<div class="hero" style="--zone:${ZONE_HEX[r.cls]}">
+      <div><div class="lab">Pitched from the batter’s stumps</div>
+        <div class="big">${r.dist.toFixed(2)}<small>m</small></div>
+        <div class="chip"><i></i>${cap(r.cls)}</div></div>
+      <div class="stats">
+        <div class="stat"><div class="lab">Line</div><div class="v">${r.line >= 0 ? "+" : ""}${r.line.toFixed(2)} m</div><div class="s">from middle stump, + = right on screen</div></div>
+        <div class="stat"><div class="lab">Ball tracked</div><div class="v">${r.frames} frames</div><div class="s">release to batter</div></div>
+      </div></div>`;
+    if (!fix) notes.push(`<div class="note warn">Camera zoom not followed: the ball positions are measured in zoomed frames against crease points from the wide first frame, so the length comes out far too long. The video shows the tracked path with the fix on.</div>`);
+  }
+  $("#notes").innerHTML = notes.join("");
+  const items = Object.entries(DELIVERIES).filter(([, v]) => fix || v.off)
+                 .map(([id, v]) => ({id, ...(fix ? v : v.off)}));
+  $("#pitchOne").innerHTML = pitchSVG(items, current);
+  $("#facts").innerHTML = r
+    ? `<b>${r.dist.toFixed(2)} m</b> from the stumps, <b>${Math.abs(r.line).toFixed(2)} m</b> ${r.line >= 0 ? "right" : "left"} of middle stump (as seen on screen). The pitch is drawn 1.6 times wider than it is.<br>Rings: JP Duminy’s other deliveries in this video.`
+    : "No length for this delivery with the zoom fix off.";
+  renderPlayer();
+}
+
+function renderPlayer() {
+  if (videoUrl && videoFor === current) {
+    if (!$("#player video")) $("#player").innerHTML = `<video controls playsinline></video>`;
+    const v = $("#player video"); if (v.src !== videoUrl) v.src = videoUrl;
+  } else {
+    // try the dashboard's own output next to this page (works when the page sits in the project folder)
+    const rel = `../data/output/results/videos/${current}_ball_v3_play.mp4`;
+    $("#player").innerHTML = `<video controls playsinline src="${rel}"></video>`;
+    $("#player video").addEventListener("error", () => {
+      $("#player").innerHTML = `<div class="empty">Open the tracked clip for ${esc(current)} to play it here<br>(${esc(current)}_ball_v3_play.mp4).</div>`;
+    }, {once: true});
+  }
+}
+
+$("#pickBtn").onclick = () => $("#file").click();
+$("#file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const m = f.name.match(/clip_007_d1[0-2]/);
+  if (m && DELIVERIES[m[0]]) current = m[0];
+  if (videoUrl) URL.revokeObjectURL(videoUrl);
+  videoUrl = URL.createObjectURL(f); videoFor = current;
+  $("#which").value = current;
+  $("#fileHint").innerHTML = m ? `Playing <b>${esc(f.name)}</b>` :
+    `Playing <b>${esc(f.name)}</b>. Its name doesn’t say which delivery it is, so pick it on the right.`;
+  renderDelivery();
+};
+$("#which").innerHTML = Object.keys(DELIVERIES).map(k => `<option value="${k}">${k}</option>`).join("");
+$("#which").value = current;
+$("#which").onchange = e => { current = e.target.value; if (videoFor !== current) { /* uploaded clip belongs to another delivery */ } renderDelivery(); };
+$("#zoomfix").onchange = renderDelivery;
+
+/* ---------- Bowler report tab ---------- */
+function renderReport() {
+  const rows = Object.entries(DELIVERIES).map(([id, v]) => ({id, ...v}));
+  const n = rows.length, ds = rows.map(r => r.dist), mean = ds.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(ds.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
+  const counts = Object.fromEntries(ZONES.map(([z]) => [z, rows.filter(r => r.cls === z).length]));
+  const most = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+  const inLine = 100 * rows.filter(r => Math.abs(r.line) <= IN_LINE).length / n;
+  const ls = rows.map(r => r.line), lm = ls.reduce((a, b) => a + b, 0) / n;
+  const lsd = Math.sqrt(ls.reduce((a, b) => a + (b - lm) ** 2, 0) / (n - 1));
+  const cell = (lab, val, unit, sub, hero) => `<div class="cell"><div class="lab">${lab}</div><div class="val${hero ? " lead" : ""}">${val}${unit ? `<span class="unit">${unit}</span>` : ""}</div><div class="sub">${sub}</div></div>`;
+  $("#repStrip").innerHTML =
+    cell("Deliveries", `${n} of ${n}`, "", "with a measured length") +
+    cell("Average length", mean.toFixed(2), "m", "from the batter’s stumps", true) +
+    cell("Consistency", sd.toFixed(2), "m", "spread of lengths, lower is tighter") +
+    cell("Good length", (100 * counts["good length"] / n).toFixed(0), "%", `most common: ${most}`) +
+    cell("In line", inLine.toFixed(0), "%", "pitched in line with the stumps");
+  $("#pitchAll").innerHTML = pitchSVG(rows, null);
+  // length mix
+  let x = 0, bar = "", W = 600;
+  for (const [z] of ZONES) { const c = counts[z]; if (!c) continue; const w = W * c / n;
+    bar += `<rect x="${x + 1}" y="0" width="${w - 2}" height="26" rx="5" fill="${ZONE_HEX[z]}"><title>${z}: ${c}</title></rect>`; x += w; }
+  let legend = ZONES.map(([z], i) => { const c = counts[z], yy = 52 + 30 * i;
+    return `<circle cx="7" cy="${yy - 5}" r="6" fill="${ZONE_HEX[z]}"/><text x="22" y="${yy}" font-size="15" fill="#121A16">${cap(z)}</text>
+      <rect x="170" y="${yy - 12}" width="${340 * c / n}" height="10" rx="5" fill="${ZONE_HEX[z]}" opacity=".35"/>
+      <text x="${W - 52}" y="${yy}" text-anchor="end" font-size="16" font-weight="600" font-family="Barlow Condensed, Arial Narrow, sans-serif" fill="#121A16">${c}</text>
+      <text x="${W}" y="${yy}" text-anchor="end" font-size="15" fill="#5E6A63">${(100 * c / n).toFixed(0)}%</text>`; }).join("");
+  $("#mix").innerHTML = `<svg viewBox="0 0 ${W} ${40 + 30 * ZONES.length}" role="img" aria-label="Length mix" font-family="Barlow, Segoe UI, sans-serif">${bar}${legend}</svg>`;
+  $("#lineNote").textContent = `Line: ${inLine.toFixed(0)}% pitched in line with the stumps (sideways spread ${lsd.toFixed(2)} m).`;
+  $("#repTable").innerHTML = `<thead><tr><th>Delivery</th><th style="text-align:right">Pitched (m)</th><th>Length</th><th style="text-align:right">Line (m)</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r.id}</td><td class="num">${r.dist.toFixed(2)}</td><td><span class="tchip" style="--zone:${ZONE_HEX[r.cls]}"><i></i>${r.cls}</span></td><td class="num">${r.line >= 0 ? "+" : ""}${r.line.toFixed(2)}</td></tr>`).join("") + "</tbody>";
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#tab-delivery").hidden = b.dataset.tab !== "delivery";
+  $("#tab-report").hidden = b.dataset.tab !== "report";
+});
+
+renderDelivery();
+renderReport();
+</script>
+</body>
+</html>

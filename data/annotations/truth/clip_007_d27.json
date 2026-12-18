@@ -1,0 +1,71 @@
+{
+ "clip_id": "clip_007_d27",
+ "pitch_frame": 0,
+ "pitch_points": {
+  "far_popping_left": [
+   577,
+   476
+  ],
+  "far_popping_right": [
+   1155,
+   473
+  ],
+  "near_popping_left": [
+   508,
+   1012
+  ],
+  "near_popping_right": [
+   1208,
+   1013
+  ],
+  "near_bowling_left": [
+   508,
+   1062
+  ],
+  "near_bowling_right": [
+   1208,
+   1063
+  ],
+  "far_middle_stump_base": [
+   862,
+   447
+  ]
+ },
+ "ball": {
+  "23": [
+   685,
+   701
+  ],
+  "24": [
+   691,
+   744
+  ],
+  "25": [
+   699,
+   789
+  ],
+  "26": [
+   708,
+   841
+  ],
+  "27": [
+   720,
+   899
+  ],
+  "28": [
+   728,
+   825
+  ],
+  "29": [
+   738,
+   734
+  ],
+  "30": [
+   746,
+   650
+  ]
+ },
+ "bowler": "Brett Lee",
+ "note": "",
+ "labelled_by": "Claude, by eye from 3-4x zoomed crops; please spot-check (see the review sheet)"
+}

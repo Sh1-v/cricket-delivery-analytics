@@ -1,0 +1,98 @@
+{
+  "clip_id": "clip_003",
+  "video": "clip_003.mp4",
+  "fps": 25.0,
+  "frame_size": [
+    360,
+    640
+  ],
+  "pitch_frame": 0,
+  "pitch_points": {
+    "far_popping_left": [
+      63.9,
+      235.4
+    ],
+    "far_popping_right": [
+      308.6,
+      237.0
+    ],
+    "far_wide_left": [
+      103.2,
+      235.7
+    ],
+    "far_wide_right": [
+      268.7,
+      236.8
+    ],
+    "near_popping_left": [
+      29.5,
+      531.3
+    ],
+    "near_popping_right": [
+      333.5,
+      533.6
+    ],
+    "near_wide_left": [
+      78.3,
+      531.7
+    ],
+    "near_wide_right": [
+      284.6,
+      533.2
+    ]
+  },
+  "pitch_points_source": "automatic (crease_detect.py, high confidence)",
+  "ball": {
+    "56": [
+      183.2,
+      330.2
+    ],
+    "57": [
+      180.2,
+      309.3
+    ],
+    "58": [
+      177.4,
+      277.9
+    ],
+    "59": [
+      175.3,
+      247.8
+    ],
+    "60": [
+      173.4,
+      220.2
+    ],
+    "61": [
+      171.5,
+      195.0
+    ],
+    "62": [
+      170.0,
+      172.1
+    ],
+    "63": [
+      167.1,
+      159.8
+    ]
+  },
+  "ball_after_contact": {
+    "64": [
+      167.3,
+      132.2
+    ],
+    "65": [
+      166.2,
+      115.2
+    ],
+    "66": [
+      165.2,
+      100.0
+    ],
+    "67": [
+      164.3,
+      86.9
+    ]
+  },
+  "ball_source": "labelled by Claude from video frames (checked frame by frame), 2026-11-20"
+}

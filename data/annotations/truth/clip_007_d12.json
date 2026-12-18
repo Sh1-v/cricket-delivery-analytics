@@ -1,0 +1,59 @@
+{
+ "clip_id": "clip_007_d12",
+ "pitch_frame": 0,
+ "pitch_points": {
+  "far_popping_left": [
+   772,
+   335
+  ],
+  "far_popping_right": [
+   1200,
+   338
+  ],
+  "near_popping_left": [
+   725,
+   745
+  ],
+  "near_popping_right": [
+   1236,
+   747
+  ]
+ },
+ "ball": {
+  "20": [
+   920,
+   615
+  ],
+  "21": [
+   926,
+   665
+  ],
+  "22": [
+   931,
+   719
+  ],
+  "23": [
+   935,
+   774
+  ],
+  "24": [
+   939,
+   810
+  ],
+  "25": [
+   949,
+   761
+  ],
+  "26": [
+   960,
+   712
+  ],
+  "27": [
+   970,
+   663
+  ]
+ },
+ "bowler": "JP Duminy",
+ "note": "",
+ "labelled_by": "Claude, by eye from 3-4x zoomed crops; please spot-check (see the review sheet)"
+}

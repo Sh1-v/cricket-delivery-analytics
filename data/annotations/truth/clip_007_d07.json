@@ -1,0 +1,88 @@
+{
+ "clip_id": "clip_007_d07",
+ "pitch_frame": 0,
+ "pitch_points": {
+  "far_popping_left": [
+   827,
+   235
+  ],
+  "far_popping_right": [
+   1064,
+   235
+  ],
+  "near_popping_left": [
+   811,
+   554
+  ],
+  "near_popping_right": [
+   1098,
+   555
+  ],
+  "near_wide_left": [
+   857,
+   555
+  ],
+  "near_wide_right": [
+   1047,
+   555
+  ],
+  "far_middle_stump_base": [
+   957,
+   218
+  ]
+ },
+ "ball": {
+  "36": [
+   853,
+   436
+  ],
+  "37": [
+   847,
+   451
+  ],
+  "38": [
+   843,
+   471
+  ],
+  "39": [
+   841,
+   493
+  ],
+  "40": [
+   837,
+   521
+  ],
+  "41": [
+   832,
+   552
+  ],
+  "42": [
+   830,
+   510
+  ],
+  "43": [
+   825,
+   474
+  ]
+ },
+ "bowler": "Steven Finn",
+ "note": "",
+ "labelled_by": "Claude, by eye from 3-4x zoomed crops; please spot-check (see the review sheet)",
+ "camera_check": {
+  "frame": 41,
+  "points": {
+   "far_popping_left": [
+    736,
+    393
+   ],
+   "far_popping_right": [
+    1164,
+    396
+   ],
+   "far_middle_stump_base": [
+    969,
+    367
+   ]
+  }
+ }
+}

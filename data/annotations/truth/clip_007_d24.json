@@ -1,0 +1,55 @@
+{
+ "clip_id": "clip_007_d24",
+ "pitch_frame": 0,
+ "pitch_points": {
+  "far_popping_left": [
+   729,
+   320
+  ],
+  "far_popping_right": [
+   1271,
+   321
+  ],
+  "near_popping_left": [
+   663,
+   823
+  ],
+  "near_popping_right": [
+   1334,
+   829
+  ]
+ },
+ "ball": {
+  "29": [
+   1049,
+   599
+  ],
+  "30": [
+   1040,
+   647
+  ],
+  "31": [
+   1037,
+   698
+  ],
+  "32": [
+   1041,
+   761
+  ],
+  "33": [
+   1052,
+   769
+  ],
+  "35": [
+   1081,
+   616
+  ],
+  "36": [
+   1095,
+   560
+  ]
+ },
+ "bowler": "Chaminda Vaas",
+ "note": "bowled; frame 34 ball not visible",
+ "labelled_by": "Claude, by eye from 3-4x zoomed crops; please spot-check (see the review sheet)"
+}

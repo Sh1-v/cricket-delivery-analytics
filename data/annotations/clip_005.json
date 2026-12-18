@@ -1,0 +1,114 @@
+{
+  "clip_id": "clip_005",
+  "video": "clip_005.mp4",
+  "fps": 25.0,
+  "frame_size": [
+    360,
+    640
+  ],
+  "pitch_frame": 0,
+  "pitch_points": {
+    "far_popping_left": [
+      63.9,
+      235.6
+    ],
+    "far_popping_right": [
+      308.5,
+      237.1
+    ],
+    "far_wide_left": [
+      103.4,
+      235.8
+    ],
+    "far_wide_right": [
+      268.9,
+      236.8
+    ],
+    "near_popping_left": [
+      29.8,
+      531.2
+    ],
+    "near_popping_right": [
+      333.6,
+      533.5
+    ],
+    "near_wide_left": [
+      78.3,
+      531.6
+    ],
+    "near_wide_right": [
+      284.9,
+      533.1
+    ]
+  },
+  "pitch_points_source": "automatic (crease_detect.py, high confidence)",
+  "ball": {
+    "19": [
+      239.1,
+      299.6
+    ],
+    "20": [
+      228.8,
+      284.1
+    ],
+    "21": [
+      218.6,
+      271.7
+    ],
+    "22": [
+      210.1,
+      260.8
+    ],
+    "23": [
+      201.4,
+      251.4
+    ],
+    "24": [
+      194.7,
+      244.2
+    ],
+    "25": [
+      188.2,
+      239.8
+    ],
+    "26": [
+      181.7,
+      235.5
+    ],
+    "27": [
+      177.3,
+      233.9
+    ],
+    "28": [
+      172.3,
+      231.8
+    ],
+    "29": [
+      168.9,
+      232.5
+    ],
+    "30": [
+      165.2,
+      235.3
+    ],
+    "31": [
+      162.4,
+      238.5
+    ]
+  },
+  "ball_after_contact": {
+    "32": [
+      154.1,
+      210.4
+    ],
+    "33": [
+      141.7,
+      185.8
+    ],
+    "34": [
+      128.5,
+      162.2
+    ]
+  },
+  "ball_source": "labelled by Claude from video frames (checked frame by frame), 2026-11-20"
+}
